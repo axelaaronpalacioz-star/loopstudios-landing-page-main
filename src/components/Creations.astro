@@ -1,0 +1,76 @@
+---
+const base = import.meta.env.BASE_URL;
+const creations = [
+  { 
+    title: "DEEP EARTH", 
+    imgDesktop: `${base}/images/desktop/image-deep-earth.jpg`, 
+    imgMobile: `${base}/images/mobile/image-deep-earth.jpg` 
+  },
+  { 
+    title: "NIGHT ARCADE", 
+    imgDesktop: `${base}/images/desktop/image-night-arcade.jpg`, 
+    imgMobile: `${base}/images/mobile/image-night-arcade.jpg` 
+  },
+  { 
+    title: "SOCCER TEAM VR", 
+    imgDesktop: `${base}/images/desktop/image-soccer-team.jpg`, 
+    imgMobile: `${base}/images/mobile/image-soccer-team.jpg` 
+  },
+  { 
+    title: "THE GRID", 
+    imgDesktop: `${base}/images/desktop/image-grid.jpg`, 
+    imgMobile: `${base}/images/mobile/image-grid.jpg` 
+  },
+  { 
+    title: "FROM UP ABOVE VR", 
+    imgDesktop: `${base}/images/desktop/image-from-above.jpg`, 
+    imgMobile: `${base}/images/mobile/image-from-above.jpg` 
+  },
+  { 
+    title: "POCKET BOREALIS", 
+    imgDesktop: `${base}/images/desktop/image-pocket-borealis.jpg`, 
+    imgMobile: `${base}/images/mobile/image-pocket-borealis.jpg` 
+  },
+  { 
+    title: "THE CURIOSITY", 
+    imgDesktop: `${base}/images/desktop/image-curiosity.jpg`, 
+    imgMobile: `${base}/images/mobile/image-curiosity.jpg` 
+  },
+  { 
+    title: "MAKE IT FISHEYE", 
+    imgDesktop: `${base}/images/desktop/image-fisheye.jpg`, 
+    imgMobile: `${base}/images/mobile/image-fisheye.jpg` 
+  },
+];
+---
+<section class="max-w-[1440px] mx-auto px-6 py-16 lg:px-40">
+  <div class="flex flex-col lg:flex-row justify-between items-center mb-8 lg:mb-16">
+    <h2 class="text-3xl lg:text-4xl font-light uppercase order-1 lg:order-none">OUR CREATIONS</h2>
+    <button class="hidden lg:block border border-black text-black py-2 px-6 uppercase tracking-[3px] text-sm hover:bg-black hover:text-white transition-colors duration-300">SEE ALL</button>
+  </div>
+
+  <div class="mt-8 grid gap-6 grid-cols-1 lg:grid-cols-4">
+    {creations.map((item) => (
+      <picture key={item.title} class="relative group aspect-[7/3] lg:aspect-[9/16] overflow-hidden cursor-pointer block">
+        <source media="(min-width:1024px)" srcSet={item.imgDesktop} />
+        <img
+          src={item.imgMobile}
+          alt={item.title}
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent group-hover:bg-white/80 transition-colors duration-300"></div>
+
+        <h3 class="absolute bottom-4 left-4 lg:bottom-8 lg:left-10 text-xl lg:text-2xl text-white uppercase 
+                   leading-none z-10 w-1/2 font-light 
+                   group-hover:text-black transition-colors duration-300">
+          {item.title}
+        </h3>
+      </picture>
+    ))}
+  </div>
+
+  <div class="text-center mt-8 lg:hidden">
+    <button class="border border-black text-black py-2 px-10 uppercase tracking-[3px] text-sm hover:bg-black hover:text-white transition-colors duration-300">SEE ALL</button>
+  </div>
+</section>

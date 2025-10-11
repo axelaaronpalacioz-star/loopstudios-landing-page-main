@@ -7,5 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
-  }
+  },
+  site: "https://axelaaronpalacioz-star.github.io",
+  base: "/loopstudios-landing-page-main",
 });

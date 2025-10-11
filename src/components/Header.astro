@@ -1,0 +1,100 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+
+<header
+  class="absolute top-0 left-0 w-full z-50 flex justify-between items-center max-w-[1440px] mx-auto px-6 lg:px-40 py-8 lg:py-10"
+>
+  <a href="/" class="z-50">
+    <span class="text-white text-2xl font-extrabold uppercase">Loopstudios</span>
+  </a>
+
+  <button id="menu-toggle" class="lg:hidden text-white focus:outline-none z-50">
+  <img id="menu-icon" src={`${base}/images/icon-hamburger.svg`} alt="Menu" class="ml-30 md:ml-120 h-6 w-6" />
+  <img id="close-icon" src={`${base}/images/icon-close.svg`} alt="Close" class="ml-30 md:ml-120 h-6 w-6 hidden" />
+</button>
+
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3"
+        d="M6 18L18 6M6 6l12 12"
+      ></path>
+    </svg>
+  </button>
+
+  <nav
+    id="menu"
+    class="hidden lg:block absolute lg:static top-0 left-0 h-screen w-full lg:h-auto lg:w-auto 
+           bg-black lg:bg-transparent transition-all duration-300 ease-in-out"
+  >
+    <ul class="lg:flex lg:flex-row lg:gap-8 p-0 lg:p-0 
+               mt-[150px] lg:mt-0 px-6 lg:px-0">
+      <li>
+        <a
+          href="#"
+          class="block py-3 text-white font-semibold uppercase text-xl lg:text-sm lg:normal-case relative 
+          after:content-[''] after:absolute after:bottom-0 after:left-1/2 
+          after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 
+          hover:after:w-1/2 hover:after:-translate-x-1/2"
+          >About</a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="block py-3 text-white font-semibold uppercase text-xl lg:text-sm lg:normal-case relative 
+          after:content-[''] after:absolute after:bottom-0 after:left-1/2 
+          after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 
+          hover:after:w-1/2 hover:after:-translate-x-1/2"
+        >Careers</a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="block py-3 text-white font-semibold uppercase text-xl lg:text-sm lg:normal-case relative 
+          after:content-[''] after:absolute after:bottom-0 after:left-1/2 
+          after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 
+          hover:after:w-1/2 hover:after:-translate-x-1/2"
+        >Events</a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="block py-3 text-white font-semibold uppercase text-xl lg:text-sm lg:normal-case relative 
+          after:content-[''] after:absolute after:bottom-0 after:left-1/2 
+          after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 
+          hover:after:w-1/2 hover:after:-translate-x-1/2"
+        >Products</a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="block py-3 text-white font-semibold uppercase text-xl lg:text-sm lg:normal-case relative 
+          after:content-[''] after:absolute after:bottom-0 after:left-1/2 
+          after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 
+          hover:after:w-1/2 hover:after:-translate-x-1/2"
+        >Support</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  if (menuToggle && menu && menuIcon && closeIcon) {
+      menuToggle.addEventListener('click', () => {
+
+          menu.classList.toggle('hidden');
+
+          menuIcon.classList.toggle('hidden');
+          closeIcon.classList.toggle('hidden');
+
+          document.body.classList.toggle('overflow-hidden');
+      });
+  }
+</script>
